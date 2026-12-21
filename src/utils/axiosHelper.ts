@@ -2,8 +2,7 @@ import { useAlertStore, useSpinnerStore, getAccessToken, useAuthStore } from '@s
 import type { RequestConfig } from '@types'
 import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:7001/api'
-const BASE_URL_AUTH = import.meta.env.VITE_AUTH_API_BASE_URL || 'http://localhost:7001/auth/api'
+const BASE_URL = '/authsvc/api'
 const APP_ID = import.meta.env.VITE_AUTHSVC_APPID || '0'
 const COMMON_HEADERS = {
   'Content-Type': 'application/json',
@@ -138,7 +137,6 @@ const createAxiosInstance = (baseUrl: string): AxiosInstance => {
 }
 
 const axiosInstanceCore = createAxiosInstance(BASE_URL)
-const axiosInstanceAuth = createAxiosInstance(BASE_URL_AUTH)
 
 class ApiHelper {
   private readonly axiosInstance: AxiosInstance
@@ -218,11 +216,6 @@ class ApiHelper {
       ...config,
     })
   }
-
-  setBaseURL(baseURL: string): void {
-    this.axiosInstance.defaults.baseURL = baseURL
-  }
 }
 
 export const apiHelperCore = new ApiHelper(axiosInstanceCore)
-export const apiHelperAuth = new ApiHelper(axiosInstanceAuth)

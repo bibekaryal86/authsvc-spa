@@ -53,30 +53,30 @@ export const PprTable: React.FC<PprTableProps> = ({ pprList, entityType, onUnass
               <TableRow key={index} hover>
                 {item.platform && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {item.platform.platformName}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.platform.platformDesc}
                     </Typography>
                   </TableCell>
                 )}
                 {item.profile && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {getUserFullName(item.profile)}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.profile.email}
                     </Typography>
                   </TableCell>
                 )}
                 {item.role && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {item.role.roleName}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.role.roleDesc}
                     </Typography>
                   </TableCell>

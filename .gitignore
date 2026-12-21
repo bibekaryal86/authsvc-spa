@@ -27,4 +27,6 @@ lerna-debug.log*
 
 .env
 .vite
-gcp/dist
+gcp/backend/*.jar
+gcp/backend/app-credentials.yaml
+gcp/frontend/dist

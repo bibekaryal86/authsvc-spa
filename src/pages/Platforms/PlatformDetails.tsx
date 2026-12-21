@@ -158,7 +158,7 @@ export const PlatformDetails: React.FC = () => {
 
         <Paper elevation={3} sx={{ p: 4 }}>
           <Box sx={{ mb: 4 }}>
-            <Typography variant='h4' component='h1' gutterBottom fontWeight='bold'>
+            <Typography variant='h4' component='h1' gutterBottom sx={{ fontWeight: 'bold' }}>
               {platform.platformName}
             </Typography>
           </Box>
@@ -169,7 +169,7 @@ export const PlatformDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     Basic Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -177,7 +177,7 @@ export const PlatformDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Platform Name
                       </Typography>
-                      <Typography variant='body1' fontWeight='medium'>
+                      <Typography variant='body1' sx={{ fontWeight: 'medium' }}>
                         {platform.platformName}
                       </Typography>
                     </Box>
@@ -195,7 +195,7 @@ export const PlatformDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     System Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -203,7 +203,7 @@ export const PlatformDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Platform ID
                       </Typography>
-                      <Typography variant='body2' fontFamily='monospace'>
+                      <Typography variant='body2' sx={{ fontFamily: 'monospace' }}>
                         {platform.id}
                       </Typography>
                     </Box>
@@ -248,10 +248,10 @@ export const PlatformDetails: React.FC = () => {
               }}
             >
               <div>
-                <Typography variant='h6' gutterBottom fontWeight='medium'>
+                <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                   Platform Permission Assignments
                 </Typography>
-                <Typography variant='body2' color='text.secondary' paragraph>
+                <Typography variant='body2' color='text.secondary'>
                   Lists all platform permissions where this platform is assigned
                 </Typography>
               </div>
@@ -284,10 +284,10 @@ export const PlatformDetails: React.FC = () => {
               }}
             >
               <div>
-                <Typography variant='h6' gutterBottom fontWeight='medium'>
+                <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                   Platform Profile Assignments
                 </Typography>
-                <Typography variant='body2' color='text.secondary' paragraph>
+                <Typography variant='body2' color='text.secondary'>
                   Lists all platform profiles where this platform is assigned
                 </Typography>
               </div>
@@ -318,7 +318,7 @@ export const PlatformDetails: React.FC = () => {
 
           <Collapse in={isShowHistory}>
             <Box sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: 'divider' }}>
-              <Typography variant='h6' gutterBottom fontWeight='medium'>
+              <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                 Platform History
               </Typography>
 

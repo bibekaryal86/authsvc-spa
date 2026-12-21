@@ -47,7 +47,6 @@ export const Header: React.FC = () => {
           variant='h5'
           component={Link}
           to='/'
-          fontWeight='bold'
           sx={{
             flexGrow: 1,
             textDecoration: 'none',
@@ -55,13 +54,14 @@ export const Header: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             gap: 1,
+            fontWeight: 'bold',
           }}
         >
           Auth Service
         </Typography>
 
         {isAuthenticated && (
-          <Stack direction='row' spacing={1} alignItems='center'>
+          <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
             {navigationItems.map((item) => (
               <Button
                 key={item.path}

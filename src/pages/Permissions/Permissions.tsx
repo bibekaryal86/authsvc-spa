@@ -72,7 +72,7 @@ export const Permissions: React.FC = () => {
       <Paper elevation={3} sx={{ p: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
           <Box>
-            <Typography variant='h4' component='h1' gutterBottom fontWeight='bold'>
+            <Typography variant='h4' component='h1' gutterBottom sx={{ fontWeight: 'bold' }}>
               Permissions
             </Typography>
             <Typography variant='body1' color='text.secondary'>
@@ -95,7 +95,7 @@ export const Permissions: React.FC = () => {
         <Paper variant='outlined' sx={{ p: 3, mb: 3, bgcolor: 'background.default' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
             <FilterList sx={{ mr: 1, color: 'text.secondary' }} />
-            <Typography variant='h6' fontWeight='medium'>
+            <Typography variant='h6' sx={{ fontWeight: 'medium' }}>
               Filters
             </Typography>
             {hasActiveFilters && <Chip label='Clear All' size='small' onClick={handleClearFilters} sx={{ ml: 2 }} />}

@@ -25,7 +25,7 @@ export default defineConfig({
     open: false,
     cors: true,
     proxy: {
-      '/api': {
+      '/authsvc/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
         secure: false,

@@ -158,7 +158,7 @@ export const RolesModal: React.FC = () => {
         {(action === ACTION_TYPE.CREATE || action === ACTION_TYPE.UPDATE) && (
           <form onSubmit={(e) => void handleSubmit(e)}>
             <DialogTitle>
-              <Typography fontWeight='bold'>{modalConfig.title}</Typography>
+              <Typography sx={{ fontWeight: 'bold' }}>{modalConfig.title}</Typography>
             </DialogTitle>
 
             <DialogContent>
@@ -255,7 +255,7 @@ export const RolesModal: React.FC = () => {
       {(action === ACTION_TYPE.CREATE || action === ACTION_TYPE.UPDATE) && (
         <Dialog open={showUnsavedWarning} onClose={handleCancelClose} maxWidth='xs' fullWidth>
           <DialogTitle>
-            <Typography variant='h6' fontWeight='bold'>
+            <Typography variant='h6' sx={{ fontWeight: 'bold' }}>
               Unsaved Changes
             </Typography>
           </DialogTitle>
