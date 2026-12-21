@@ -1,0 +1,2 @@
+.gcloudignore
+# Nothing else to ignore because copy jar file in the folder and deploy just that jar file

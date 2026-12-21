@@ -146,6 +146,19 @@ This creates a clean separation:
 
 - `npm run dev`
 
+### Deploy to GCP App Engine
+
+This should be coordinated with Auth Service [https://github.com/bibekaryal86/auth-service]
+
+In Auth Service, create jar file and copy it to gcp/backend directory.
+
+1. `npm run build`
+2. `npm run gcp:prepare`
+3. `gcloud init`
+4. `gcloud app deploy gcp/backend/app.yaml`
+5. `gcloud app deploy gcp/frontend/app.yaml`
+6. `gcloud app deploy gcp/dispatch.yaml`
+
 ### Things to do:
 
 - Show/hide components based on permissions

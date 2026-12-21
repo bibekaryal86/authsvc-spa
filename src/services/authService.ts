@@ -5,7 +5,7 @@ import type {
   ProfileResponse,
   ResponseWithMetadata,
 } from '@types'
-import { apiHelperAuth, apiHelperCore } from '@utils'
+import { apiHelperCore } from '@utils'
 
 export const authService = {
   createProfile: async (profileRequest: ProfileRequest): Promise<ProfileResponse> => {
@@ -15,7 +15,7 @@ export const authService = {
   },
 
   login: async (email: string, password: string): Promise<ProfilePasswordTokenResponse> => {
-    return await apiHelperAuth.post<ProfilePasswordTokenResponse>(
+    return await apiHelperCore.post<ProfilePasswordTokenResponse>(
       `/v1/cors/platform/{platformId}/login`,
       { email, password },
       {
@@ -26,7 +26,7 @@ export const authService = {
   },
 
   refreshToken: async (profileId: number, csrfToken: string): Promise<ProfilePasswordTokenResponse> => {
-    return await apiHelperAuth.get<ProfilePasswordTokenResponse>(
+    return await apiHelperCore.get<ProfilePasswordTokenResponse>(
       `/v1/cors/platform/{platformId}/profile/${profileId}/refresh`,
       undefined,
       {
@@ -40,7 +40,7 @@ export const authService = {
   },
 
   logout: async (profileId: number): Promise<void> => {
-    await apiHelperAuth.get(
+    await apiHelperCore.get(
       `/v1/cors/platform/{platformId}/profile/${profileId}/logout`,
       {},
       {

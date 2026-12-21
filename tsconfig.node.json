@@ -22,21 +22,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
-    /* Path aliases */
-    "baseUrl": "./src",
-    "paths": {
-      "@components": ["components/index.ts"],
-      "@constants": ["constants/index.ts"],
-      "@pages": ["pages/index.ts"],
-      "@queries": ["queries/index.ts"],
-      "@routes": ["routes/index.ts"],
-      "@services": ["services/index.ts"],
-      "@stores": ["stores/index.ts"],
-      "@styles": ["styles/index.ts"],
-      "@types": ["types/index.ts"],
-      "@utils": ["utils/index.ts"]
-    },
-
     /* Refinements */
     "incremental": true,
     "isolatedModules": true,

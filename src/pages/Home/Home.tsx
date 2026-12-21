@@ -51,10 +51,10 @@ export const Home: React.FC = () => {
   return (
     <Container maxWidth='lg' sx={{ py: 8, flex: 1 }}>
       <Box sx={{ mb: 6 }}>
-        <Typography variant='h4' component='h1' gutterBottom fontWeight='bold'>
+        <Typography variant='h4' component='h1' gutterBottom sx={{ fontWeight: 'bold' }}>
           Auth Service Dashboard
         </Typography>
-        <Typography variant='body1' color='text.secondary' paragraph>
+        <Typography variant='body1' color='text.secondary'>
           Manage your platform ecosystem, user profiles, roles, and permissions from a centralized interface.
         </Typography>
       </Box>
@@ -93,7 +93,7 @@ export const Home: React.FC = () => {
                     }}
                   >
                     {card.icon}
-                    <Typography variant='h5' component='h3' fontWeight='medium'>
+                    <Typography variant='h5' component='h3' sx={{ fontWeight: 'bold' }}>
                       {card.title}
                     </Typography>
                   </Box>
@@ -106,7 +106,7 @@ export const Home: React.FC = () => {
                   )}
                 </Box>
 
-                <Typography variant='body2' color='text.secondary' paragraph sx={{ flexGrow: 1, mb: 2 }}>
+                <Typography variant='body2' color='text.secondary' sx={{ flexGrow: 1, mb: 2 }}>
                   {card.description}
                 </Typography>
 

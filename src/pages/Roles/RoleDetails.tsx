@@ -159,7 +159,7 @@ export const RoleDetails: React.FC = () => {
 
         <Paper elevation={3} sx={{ p: 4 }}>
           <Box sx={{ mb: 4 }}>
-            <Typography variant='h4' component='h1' gutterBottom fontWeight='bold'>
+            <Typography variant='h4' component='h1' gutterBottom sx={{ fontWeight: 'bold' }}>
               {role.roleName}
             </Typography>
           </Box>
@@ -170,7 +170,7 @@ export const RoleDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     Basic Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -178,7 +178,7 @@ export const RoleDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Role Name
                       </Typography>
-                      <Typography variant='body1' fontWeight='medium'>
+                      <Typography variant='body1' sx={{ fontWeight: 'medium' }}>
                         {role.roleName}
                       </Typography>
                     </Box>
@@ -196,7 +196,7 @@ export const RoleDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     System Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -204,7 +204,7 @@ export const RoleDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Role ID
                       </Typography>
-                      <Typography variant='body2' fontFamily='monospace'>
+                      <Typography variant='body2' sx={{ fontFamily: 'monospace' }}>
                         {role.id}
                       </Typography>
                     </Box>
@@ -249,10 +249,10 @@ export const RoleDetails: React.FC = () => {
               }}
             >
               <div>
-                <Typography variant='h6' gutterBottom fontWeight='medium'>
+                <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                   Platform Permission Assignments
                 </Typography>
-                <Typography variant='body2' color='text.secondary' paragraph>
+                <Typography variant='body2' color='text.secondary'>
                   Lists all platform permissions where this role is assigned
                 </Typography>
               </div>
@@ -285,10 +285,10 @@ export const RoleDetails: React.FC = () => {
               }}
             >
               <div>
-                <Typography variant='h6' gutterBottom fontWeight='medium'>
+                <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                   Platform Profile Assignments
                 </Typography>
-                <Typography variant='body2' color='text.secondary' paragraph>
+                <Typography variant='body2' color='text.secondary'>
                   Lists all platform profiles where this role is assigned
                 </Typography>
               </div>
@@ -319,7 +319,7 @@ export const RoleDetails: React.FC = () => {
 
           <Collapse in={isShowHistory}>
             <Box sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: 'divider' }}>
-              <Typography variant='h6' gutterBottom fontWeight='medium'>
+              <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                 Role History
               </Typography>
 

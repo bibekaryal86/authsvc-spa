@@ -154,7 +154,7 @@ export const ProfileDetails: React.FC = () => {
 
         <Paper elevation={3} sx={{ p: 4 }}>
           <Box sx={{ mb: 4 }}>
-            <Typography variant='h4' component='h1' gutterBottom fontWeight='bold'>
+            <Typography variant='h4' component='h1' gutterBottom sx={{ fontWeight: 'bold' }}>
               {getUserFullName(profile)}
             </Typography>
           </Box>
@@ -165,7 +165,7 @@ export const ProfileDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     Basic Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -173,7 +173,7 @@ export const ProfileDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Full Name
                       </Typography>
-                      <Typography variant='body1' fontWeight='medium'>
+                      <Typography variant='body1' sx={{ fontWeight: 'medium' }}>
                         {getUserFullName(profile)}
                       </Typography>
                     </Box>
@@ -196,7 +196,7 @@ export const ProfileDetails: React.FC = () => {
               {profile.profileAddress && (
                 <Card variant='outlined' sx={{ mt: 3 }}>
                   <CardContent>
-                    <Typography variant='h6' gutterBottom fontWeight='medium'>
+                    <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                       Address Information
                     </Typography>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -232,7 +232,7 @@ export const ProfileDetails: React.FC = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Card variant='outlined'>
                 <CardContent>
-                  <Typography variant='h6' gutterBottom fontWeight='medium'>
+                  <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                     System Information
                   </Typography>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -240,7 +240,7 @@ export const ProfileDetails: React.FC = () => {
                       <Typography variant='caption' color='text.secondary'>
                         Profile ID
                       </Typography>
-                      <Typography variant='body2' fontFamily='monospace'>
+                      <Typography variant='body2' sx={{ fontFamily: 'monospace' }}>
                         {profile.id}
                       </Typography>
                     </Box>
@@ -298,7 +298,7 @@ export const ProfileDetails: React.FC = () => {
                           <Typography variant='caption' color='text.secondary'>
                             Profile Address ID
                           </Typography>
-                          <Typography variant='body2' fontFamily='monospace'>
+                          <Typography variant='body2' sx={{ fontFamily: 'monospace' }}>
                             {profile.profileAddress.id || 'None'}
                           </Typography>
                         </Box>
@@ -336,10 +336,10 @@ export const ProfileDetails: React.FC = () => {
               }}
             >
               <div>
-                <Typography variant='h6' gutterBottom fontWeight='medium'>
+                <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                   Platform Role Assignments
                 </Typography>
-                <Typography variant='body2' color='text.secondary' paragraph>
+                <Typography variant='body2' color='text.secondary'>
                   Lists all platform roles where this profile is assigned
                 </Typography>
               </div>
@@ -370,7 +370,7 @@ export const ProfileDetails: React.FC = () => {
 
           <Collapse in={isShowHistory}>
             <Box sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: 'divider' }}>
-              <Typography variant='h6' gutterBottom fontWeight='medium'>
+              <Typography variant='h6' gutterBottom sx={{ fontWeight: 'medium' }}>
                 Profile History
               </Typography>
 

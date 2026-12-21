@@ -53,30 +53,30 @@ export const PrpTable: React.FC<PrpTableProps> = ({ prpList, entityType, onUnass
               <TableRow key={index} hover>
                 {item.platform && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {item.platform.platformName}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.platform.platformDesc}
                     </Typography>
                   </TableCell>
                 )}
                 {item.role && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {item.role.roleName}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.role.roleDesc}
                     </Typography>
                   </TableCell>
                 )}
                 {item.permission && (
                   <TableCell>
-                    <Typography variant='body2' fontWeight='medium'>
+                    <Typography variant='body2' sx={{ fontWeight: 'medium' }}>
                       {item.permission.permissionName}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' display='block'>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                       {item.permission.permissionDesc}
                     </Typography>
                   </TableCell>
