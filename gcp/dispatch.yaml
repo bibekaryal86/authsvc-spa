@@ -1,5 +1,5 @@
 dispatch:
-  - url: "*/authsvc/api/*"
+  - url: "*/api/*"
     service: api
   - url: "*/*"
     service: default
