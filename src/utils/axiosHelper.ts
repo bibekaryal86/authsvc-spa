@@ -2,7 +2,7 @@ import { useAlertStore, useSpinnerStore, getAccessToken, useAuthStore } from '@s
 import type { RequestConfig } from '@types'
 import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios'
 
-const BASE_URL = '/authsvc/api'
+const BASE_URL = '/api'
 const APP_ID = import.meta.env.VITE_AUTHSVC_APPID || '0'
 const COMMON_HEADERS = {
   'Content-Type': 'application/json',
