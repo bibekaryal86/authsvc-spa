@@ -124,7 +124,8 @@ export const Roles: React.FC = () => {
         )}
 
         <EntityTable
-          entities={roles}
+          entities={filteredRoles}
+          emptyMessage={hasActiveFilters ? 'No roles match the selected filters.' : undefined}
           isLoading={isLoading}
           onAction={handleModalOpen}
           isSuperUser={isSuperUser}

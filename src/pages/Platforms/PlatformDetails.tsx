@@ -1,4 +1,4 @@
-import { HistoryTable, PprTable, PrpTable, Spinner } from '@components'
+import { HistoryTable, PprModal, PprTable, PrpModal, PrpTable, Spinner } from '@components'
 import { ACTION_TYPE, DEFAULT_PARAMS, type PrpPprAction } from '@constants'
 import { Add, ArrowBack, History } from '@mui/icons-material'
 import {
@@ -25,15 +25,29 @@ export const PlatformDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { isSuperUser } = useAuthStore()
-  const { isShowHistory, setShowHistory, setSelectedPlatform, openPrpModal, openPprModal, setIncludeDeleted } =
-    usePlatformStore()
+  const {
+    isShowHistory,
+    setShowHistory,
+    isIncludeDeleted,
+    isPprModalOpen,
+    isPrpModalOpen,
+    setSelectedPlatform,
+    openPrpModal,
+    openPprModal,
+    setIncludeDeleted,
+  } = usePlatformStore()
 
   const platformId = getNumber(id)
   const {
     data: platform,
     isLoading,
     error,
-  } = useReadPlatformById(platformId, { ...DEFAULT_PARAMS, isForceFetch: true, isIncludeHistory: isShowHistory })
+  } = useReadPlatformById(platformId, {
+    ...DEFAULT_PARAMS,
+    isForceFetch: true,
+    isIncludeHistory: isShowHistory,
+    isIncludeDeleted,
+  })
 
   useEffect(() => {
     setSelectedPlatform(platform ?? null)
@@ -270,7 +284,7 @@ export const PlatformDetails: React.FC = () => {
               prpList={platform?.platformRolePermissions || []}
               entityType='platform'
               onUnassignClick={(prp) => handlePrpModalOpen(ACTION_TYPE.UNASSIGN, prp)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
@@ -306,7 +320,7 @@ export const PlatformDetails: React.FC = () => {
               pprList={platform?.platformProfileRoles || []}
               entityType='platform'
               onUnassignClick={(ppr) => handlePprModalOpen(ACTION_TYPE.UNASSIGN, ppr)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
@@ -336,6 +350,8 @@ export const PlatformDetails: React.FC = () => {
             </Box>
           </Collapse>
         </Paper>
+        {isPprModalOpen && <PprModal initEntity='platform' selectedEntity={platform} />}
+        {isPrpModalOpen && <PrpModal initEntity='platform' selectedEntity={platform} />}
       </Container>
     </>
   )

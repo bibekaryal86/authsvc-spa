@@ -130,7 +130,8 @@ export const Platforms: React.FC = () => {
         )}
 
         <EntityTable
-          entities={platforms}
+          entities={filteredPlatforms}
+          emptyMessage={hasActiveFilters ? 'No platforms match the selected filters.' : undefined}
           isLoading={isLoading}
           onAction={handleModalOpen}
           isSuperUser={isSuperUser}

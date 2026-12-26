@@ -62,6 +62,7 @@ This is the frontend for Auth-Service [https://github.com/bibekaryal86/auth-serv
 - ESLint for code linting and quality checks
 - Prettier for consistent code formatting
 - TypeScript for type safety and better developer experience
+- Vitest and React Testing Library for unit and component tests
 
 ### Development Tools
 
@@ -146,6 +147,15 @@ This creates a clean separation:
 
 - `npm run dev`
 
+### Run tests
+
+- `npm test` - run all tests once
+- `npm run test:watch` - rerun affected tests as files change
+- `npm run test:coverage` - run all tests with coverage, failing below 90% for statements, branches, functions or lines
+  - Open `coverage/index.html` for the detailed report
+
+Tests live next to the code they cover as `*.test.ts(x)`. Shared setup, fixtures and helpers are in `src/test`.
+
 ### Deploy to GCP App Engine
 
 This should be coordinated with Auth Service [https://github.com/bibekaryal86/auth-service]
@@ -155,12 +165,11 @@ In Auth Service, create jar file and copy it to gcp/backend directory.
 1. `npm run build`
 2. `npm run gcp:prepare`
 3. `gcloud init`
-4. `gcloud app deploy gcp/backend/app.yaml`
-5. `gcloud app deploy gcp/frontend/app.yaml`
-6. `gcloud app deploy gcp/dispatch.yaml`
+4. `gcloud app deploy gcp/backend/app.yaml --project=authsvc`
+5. `gcloud app deploy gcp/frontend/app.yaml --project=authsvc`
+6. `gcloud app deploy gcp/dispatch.yaml --project=authsvc`
 
 ### Things to do:
 
 - Show/hide components based on permissions
   - eg: do not show create button if user does not have create permissions
-- Tests

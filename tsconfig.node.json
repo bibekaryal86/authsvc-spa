@@ -30,6 +30,6 @@
     "allowSyntheticDefaultImports": true
   },
 
-  "include": ["vite.config.ts"],
+  "include": ["vite.config.ts", "vitest.config.ts"],
   "exclude": ["dist", "node_modules"]
 }

@@ -26,15 +26,27 @@ export const PermissionDetails: React.FC = () => {
   const navigate = useNavigate()
   const { isSuperUser } = useAuthStore()
 
-  const { isShowHistory, setShowHistory, selectedPermission, setSelectedPermission, openPrpModal, setIncludeDeleted } =
-    usePermissionStore()
+  const {
+    isShowHistory,
+    setShowHistory,
+    isIncludeDeleted,
+    selectedPermission,
+    setSelectedPermission,
+    openPrpModal,
+    setIncludeDeleted,
+  } = usePermissionStore()
 
   const permissionId = getNumber(id)
   const {
     data: permission,
     isLoading,
     error,
-  } = useReadPermissionById(permissionId, { ...DEFAULT_PARAMS, isForceFetch: true, isIncludeHistory: isShowHistory })
+  } = useReadPermissionById(permissionId, {
+    ...DEFAULT_PARAMS,
+    isForceFetch: true,
+    isIncludeHistory: isShowHistory,
+    isIncludeDeleted,
+  })
 
   useEffect(() => {
     setSelectedPermission(permission ?? null)
@@ -268,7 +280,7 @@ export const PermissionDetails: React.FC = () => {
               prpList={permission?.platformRolePermissions || []}
               entityType='permission'
               onUnassignClick={(prp) => handlePrpModalOpen(ACTION_TYPE.UNASSIGN, prp)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
