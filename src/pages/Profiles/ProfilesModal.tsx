@@ -24,7 +24,7 @@ import {
 } from '@queries'
 import { authService } from '@services'
 import { useAlertStore, useAuthStore, useProfileStore } from '@stores'
-import type { Profile, ProfileAddress, ProfileAddressRequest, ProfileRequest } from '@types'
+import type { Profile, ProfileAddressRequest, ProfileRequest } from '@types'
 import { extractAxiosErrorMessage } from '@utils'
 import React, { useState, useCallback, useMemo } from 'react'
 
@@ -85,37 +85,19 @@ function defaultProfileFormData(profile: Profile | null): ProfileRequest {
   return DefaultProfileRequest
 }
 
-function checkForChanges(formData: ProfileRequest, profile?: Profile | null): boolean {
-  if (profile) {
-    return (
-      formData.firstName !== profile.firstName ||
-      formData.lastName !== profile.lastName ||
-      formData.email !== profile.email ||
-      formData.phone !== profile.phone ||
-      hasAddressChanged(formData.addressRequest, profile.profileAddress)
+// Compares with what the form started with, treating null, empty and blank values as the same
+function checkForChanges(formData: ProfileRequest, profile: Profile | null): boolean {
+  const initial = defaultProfileFormData(profile)
+  const isChanged = (a?: string | null, b?: string | null) => (a ?? '').trim() !== (b ?? '').trim()
+
+  return (
+    formData.guestUser !== initial.guestUser ||
+    (['firstName', 'lastName', 'email', 'phone', 'password'] as const).some((field) =>
+      isChanged(formData[field], initial[field]),
+    ) ||
+    (['street', 'city', 'state', 'postalCode', 'country'] as const).some((field) =>
+      isChanged(formData.addressRequest?.[field], initial.addressRequest?.[field]),
     )
-  }
-
-  return (
-    formData.firstName.trim() !== '' ||
-    formData.lastName.trim() !== '' ||
-    formData.email.trim() !== '' ||
-    formData.phone !== null ||
-    formData.password !== null ||
-    hasAddressChanged(formData.addressRequest, null)
-  )
-}
-
-function hasAddressChanged(request: ProfileAddressRequest | null, profile: ProfileAddress | null): boolean {
-  if (!request && !profile) return false
-  if (!request || !profile) return true
-
-  return (
-    request.street !== profile.street ||
-    request.city !== profile.city ||
-    request.state !== profile.state ||
-    request.postalCode !== profile.postalCode ||
-    request.country !== profile.country
   )
 }
 

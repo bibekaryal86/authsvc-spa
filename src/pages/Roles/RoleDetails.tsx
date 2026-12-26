@@ -1,4 +1,4 @@
-import { HistoryTable, PprTable, PrpTable, Spinner } from '@components'
+import { HistoryTable, PprModal, PprTable, PrpModal, PrpTable, Spinner } from '@components'
 import { ACTION_TYPE, DEFAULT_PARAMS, type PrpPprAction } from '@constants'
 import { Add, ArrowBack, History } from '@mui/icons-material'
 import {
@@ -26,15 +26,29 @@ export const RoleDetails: React.FC = () => {
   const navigate = useNavigate()
   const { isSuperUser } = useAuthStore()
 
-  const { isShowHistory, setShowHistory, setSelectedRole, openPrpModal, openPprModal, setIncludeDeleted } =
-    useRoleStore()
+  const {
+    isShowHistory,
+    setShowHistory,
+    isIncludeDeleted,
+    isPprModalOpen,
+    isPrpModalOpen,
+    setSelectedRole,
+    openPrpModal,
+    openPprModal,
+    setIncludeDeleted,
+  } = useRoleStore()
 
   const roleId = getNumber(id)
   const {
     data: role,
     isLoading,
     error,
-  } = useReadRoleById(roleId, { ...DEFAULT_PARAMS, isForceFetch: true, isIncludeHistory: isShowHistory })
+  } = useReadRoleById(roleId, {
+    ...DEFAULT_PARAMS,
+    isForceFetch: true,
+    isIncludeHistory: isShowHistory,
+    isIncludeDeleted,
+  })
 
   useEffect(() => {
     setSelectedRole(role ?? null)
@@ -271,7 +285,7 @@ export const RoleDetails: React.FC = () => {
               prpList={role?.platformRolePermissions || []}
               entityType='role'
               onUnassignClick={(prp) => handlePrpModalOpen(ACTION_TYPE.UNASSIGN, prp)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
@@ -307,7 +321,7 @@ export const RoleDetails: React.FC = () => {
               pprList={role?.platformProfileRoles || []}
               entityType='role'
               onUnassignClick={(ppr) => handlePprModalOpen(ACTION_TYPE.UNASSIGN, ppr)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
@@ -337,6 +351,8 @@ export const RoleDetails: React.FC = () => {
             </Box>
           </Collapse>
         </Paper>
+        {isPprModalOpen && <PprModal initEntity='role' selectedEntity={role} />}
+        {isPrpModalOpen && <PrpModal initEntity='role' selectedEntity={role} />}
       </Container>
     </>
   )

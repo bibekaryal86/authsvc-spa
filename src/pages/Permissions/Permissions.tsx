@@ -155,7 +155,8 @@ export const Permissions: React.FC = () => {
         )}
 
         <EntityTable
-          entities={permissions}
+          entities={filteredPermissions}
+          emptyMessage={hasActiveFilters ? 'No permissions match the selected filters.' : undefined}
           isLoading={isLoading}
           onAction={handleModalOpen}
           isSuperUser={isSuperUser}

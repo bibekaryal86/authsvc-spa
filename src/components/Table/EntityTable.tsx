@@ -32,6 +32,7 @@ interface EntityTableProps<T> {
   getDescription: (entity: T) => string
   getDeletedDate: (entity: T) => Date | null
   getEntityUrl: (entity: T) => string
+  emptyMessage?: string | undefined
 }
 
 export const EntityTable = <T extends { id: number }>({
@@ -44,6 +45,7 @@ export const EntityTable = <T extends { id: number }>({
   getDescription,
   getDeletedDate,
   getEntityUrl,
+  emptyMessage = `No ${entityType}s found. Create your first ${entityType} to get started.`,
 }: EntityTableProps<T>) => {
   const navigate = useNavigate()
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
@@ -74,9 +76,7 @@ export const EntityTable = <T extends { id: number }>({
   if (entities.length === 0) {
     return (
       <Box sx={{ textAlign: 'center', py: 4 }}>
-        <Typography color='text.secondary'>
-          No {entityType}s found. Create your first {entityType} to get started.
-        </Typography>
+        <Typography color='text.secondary'>{emptyMessage}</Typography>
       </Box>
     )
   }

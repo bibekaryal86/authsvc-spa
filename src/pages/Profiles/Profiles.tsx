@@ -129,7 +129,12 @@ export const Profiles: React.FC = () => {
           </Box>
         )}
 
-        <ProfilesTable profiles={profiles} isLoading={isLoading} onAction={handleModalOpen} isSuperUser={isSuperUser} />
+        <ProfilesTable
+          profiles={filteredProfiles}
+          isLoading={isLoading}
+          onAction={handleModalOpen}
+          isSuperUser={isSuperUser}
+        />
 
         {!isLoading && profiles.length > 0 && (
           <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3, alignItems: 'center', gap: 2 }}>

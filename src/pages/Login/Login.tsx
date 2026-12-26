@@ -75,8 +75,8 @@ export const Login: React.FC = () => {
         login(response)
         showAlert('success', 'Login successful!')
         await navigate('/home')
-        // } catch (error) {
-        // console.error(error)
+      } catch {
+        // The API helper already showed the error; stay on the form so the user can try again
       } finally {
         setLoading(false)
       }
@@ -118,6 +118,8 @@ export const Login: React.FC = () => {
           confirmPassword: '',
         })
         setMode('login')
+      } catch {
+        // The API helper already showed the error; stay on the form so the user can try again
       } finally {
         setLoading(false)
       }

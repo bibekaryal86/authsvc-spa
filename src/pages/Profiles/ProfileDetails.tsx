@@ -1,4 +1,4 @@
-import { HistoryTable, PprTable, Spinner } from '@components'
+import { HistoryTable, PprModal, PprTable, Spinner } from '@components'
 import { ACTION_TYPE, DEFAULT_PARAMS, type PrpPprAction } from '@constants'
 import { Add, ArrowBack, History } from '@mui/icons-material'
 import {
@@ -26,14 +26,27 @@ export const ProfileDetails: React.FC = () => {
   const navigate = useNavigate()
   const { isSuperUser } = useAuthStore()
 
-  const { isShowHistory, setShowHistory, setSelectedProfile, openPprModal, setIncludeDeleted } = useProfileStore()
+  const {
+    isShowHistory,
+    setShowHistory,
+    isIncludeDeleted,
+    isPprModalOpen,
+    setSelectedProfile,
+    openPprModal,
+    setIncludeDeleted,
+  } = useProfileStore()
 
   const profileId = getNumber(id)
   const {
     data: profile,
     isLoading,
     error,
-  } = useReadProfileById(profileId, { ...DEFAULT_PARAMS, isForceFetch: true, isIncludeHistory: isShowHistory })
+  } = useReadProfileById(profileId, {
+    ...DEFAULT_PARAMS,
+    isForceFetch: true,
+    isIncludeHistory: isShowHistory,
+    isIncludeDeleted,
+  })
 
   useEffect(() => {
     setSelectedProfile(profile ?? null)
@@ -358,7 +371,7 @@ export const ProfileDetails: React.FC = () => {
               pprList={profile?.platformProfileRoles || []}
               entityType='profile'
               onUnassignClick={(ppr) => handlePprModalOpen(ACTION_TYPE.UNASSIGN, ppr)}
-              isSuperUser
+              isSuperUser={isSuperUser}
             />
           </Box>
 
@@ -388,6 +401,7 @@ export const ProfileDetails: React.FC = () => {
             </Box>
           </Collapse>
         </Paper>
+        {isPprModalOpen && <PprModal initEntity='profile' selectedEntity={profile} />}
       </Container>
     </>
   )
